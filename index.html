@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserve Your Chauffeur in 2 min - VipShuttle</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto}
+html, body{height:100%; background:#000; color:white;}
+
+/* ===== HERO IMAGE ===== */
+.booking-section::before{
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0;
+  height:62%;
+  background: 
+    linear-gradient(to bottom, rgba(0,0,0,0) 6%, rgba(0, 0, 0, 0.999) 100%), 
+    url('hero.jpg') center/cover no-repeat;
+  z-index:0;
+}
+
+:root { --booking-max-width: 1400px; }
+
+.booking-container {
+  max-width: var(--booking-max-width);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+  padding-top: 20vh;
+}
+
+/* TITLES */
+.booking-title{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:49px;
+  font-weight:500;
+  text-align:center;
+  margin-bottom:24px;
+  z-index:2;
+  position:relative;
+  margin-top: 50px;
+}
+.booking-subtitle{
+  text-align:center;
+  font-size:12px;
+  color:rgba(255,255,255,.6);
+  margin-bottom:40px;
+  letter-spacing: 3px;
+  z-index:2;
+  position:relative;
+}
+
+/* FADE-IN ANIMATION */
+.fade-in{
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeInUp 1s ease forwards;
+}
+.fade-in-delay{animation-delay: 0.6s;}
+.fade-in-delay-2{animation-delay: 0.5s;}
+@keyframes fadeInUp{to{opacity:1; transform:translateY(0);}}
+
+/* FORM */
+.booking-form, .confirmation-box{
+  background: rgba(0, 0, 0, 0.798);
+  backdrop-filter:blur(28px);
+  border:1px solid rgba(255, 255, 255, 0.35);
+  border-radius:18px;
+  padding:50px 30px;
+  width:100%;
+  max-width:700px;
+  margin:auto;
+}
+
+@media screen and (min-width: 768px){
+  .booking-form { max-width:1100px; }
+}
+
+/* INPUT FOCUS SEULEMENT */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border: 1px solid rgba(255,255,255,0.85); }
+
+/* MODE SWITCH */
+.mode-switch{display:flex; gap:5px; margin-bottom:30px; position: relative;}
+.mode-switch button{
+  flex:1;
+  padding:15px;
+  border-radius:5px;
+  background:transparent;
+  border:1px solid rgba(255, 255, 255, 0.114);
+  color:white;
+  cursor:pointer;
+  font-weight:500;
+  position: relative;
+  z-index: 1;
+  font-size:16px;
+}
+
+.mode-switch button.active{ background:rgba(67, 67, 67, 0.317); }
+.mode-switch::before {
+  content: "";
+  position: absolute;
+  top: -0px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.048), transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* LIGNES */
+.mode-lines { position: relative; height: 0.7px; margin: 25px 0; }
+.mode-lines .line { height: 0.5px; background: #555555e4; position: absolute; left: 0; right: 0; }
+.mode-lines .line.full { top: 0; }
+
+/* GROUPS ET INPUTS */
+.form-group {
+  margin-bottom:5px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.form-group label{
+  display:block;
+  font-size:15px;
+  letter-spacing:px;
+  text-transform:none;
+  color:rgb(255, 255, 255);
+  margin-bottom:10px;
+  font-weight:600;
+}
+
+.required-label::after {
+  content: "*";
+  color: #ff4d4dc2;
+  margin-left: 4px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width: 100%;
+  box-sizing: border-box;
+  padding:20px 18px;
+  background:rgba(0,0,0,0.65);
+  border:1px solid rgba(255, 255, 255, 0.204);
+  border-radius:5px;
+  color:rgba(255, 255, 255, 0.806);
+  font-size:15px;
+  outline:none;
+  margin-bottom:24px;
+  caret-color:white;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:rgba(255,255,255,.7);}
+.form-group textarea{resize:none;height:100px}
+.form-row{display:grid;grid-template-columns:1fr;gap:14px}
+.form-row.column { grid-template-columns: 1fr; }
+
+.checkbox-line{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}
+.checkbox-line input{width:auto;margin:0}
+
+.request-divider { position: relative; height: 20px; margin: 20px 0; }
+.request-divider .line { height: 0.5px; background: #555555d7; position: absolute; left: 0; right: 0; }
+.request-divider .line.full { top: 0; }
+
+/* BUTTON */
+.booking-button{
+  width:100%;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  color:rgb(0, 0, 0);
+  font-size:18px;
+  font-weight:600;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  transition:.3s ease, transform .2s ease;
+  box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+.booking-button:hover{
+  background: linear-gradient(145deg, #f8f8f8, #e5e5e5);
+  border-color:rgba(255,255,255,0.6);
+  transform:translateY(-2px);
+}
+.hidden{display:none}
+
+/* SPINNER BUTTONS */
+.spinner-wrapper{display:flex;gap:6px;align-items:center}
+.spinner-wrapper button{width:30px;height:30px;background:rgba(255,255,255,0.18);border:none;color:white;font-size:18px;cursor:pointer;border-radius:6px}
+.spinner-wrapper input{width:60px;text-align:center;pointer-events:none}
+
+.scroll-nudge {
+  position: relative;
+  width: 2px;
+  height:100px;
+  margin: -45px auto 30px auto;
+  background: rgba(255, 255, 255, 0);
+  border-radius: 2px;
+  overflow: hidden;
+  opacity:0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.scroll-nudge.visible { opacity:1; transform: translateY(0); }
+.scroll-nudge::after {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.9), rgba(255,255,255,0));
+  animation: slideLight 1.7s linear infinite;
+}
+@keyframes slideLight { 0% { top: -200px; } 100% { top: 150px; } }
+
+
+@media (min-width: 768px) {
+  .booking-container { max-width: 100%; padding-left: 40px; padding-right: 40px; margin: auto; }
+  .booking-form { width: 100%; max-width: 1100px; margin-left: auto; margin-right: auto; }
+}
+
+#callCTA {position: fixed; bottom:18px; right:18px; background-color:#e2e2e2ec; color:rgb(187, 183, 183); padding:15px 15px; border-radius:80px; display:flex; align-items:center; gap:8px; text-decoration:none; z-index:9999; box-shadow:0 4px 8px rgba(92, 92, 92, 0.2);}
+#callCTA img { width:24px; height:24px; filter:grayscale(0%);}
+#callCTA:hover { background-color:#c7c7c7;}
+@media screen and (max-width: 500px) {
+  .booking-section{padding-left:0; padding-right:0;}
+  .booking-container { max-width: var(--booking-max-width); margin: auto; position: relative; z-index:2; padding-top: 12vh;}
+ .form-row.column{grid-template-columns:1fr;}
+  .booking-form { padding: 20px 15px; }
+}
+
+.switch-logo { width: 24px; height: 24px; margin-right: 8px; vertical-align: middle; }
+.mode-switch button img { width: 24px; height: 24px; filter: invert(100%); }
+.mode-switch button { display: flex; align-items: center; justify-content: center; gap: 4px; flex-direction: row; text-align: center; transition: transform 0.3s ease, background 0.6s ease; }
+.mode-switch button:active { transform: scale(0.95); background: rgba(255,255,255,0.1); }
+
+@media screen and (max-width: 500px) {
+  .mode-switch button {
+    flex-direction: row; 
+    justify-content: flex-start; 
+    gap: 6px; 
+    padding: 16px 15px;  
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .booking-form input,
+  .booking-form select,
+  .booking-form textarea {
+    font-size: 16px; /* Empêche zoom automatique */
+  }
+}
+
+.booking-form-wrapper { position: relative; }
+.booking-form-frame {
+  position: absolute;
+  top: -40px;        
+  left: 0;
+  right: 0;
+  bottom: 0;         
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 5px;
+  pointer-events: none;
+  z-index: 1;
+}
+.booking-form { position: relative; z-index: 2; }
+
+input[type="datetime-local"] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.order-type-label label {
+  font-size: 1.2em;     
+  font-weight: 600;     
+  letter-spacing: 0.5px;
+  margin-top: 20px;
+}
+
+.mode-switch button {
+  color: #8a8a8a;                 
+}
+
+.mode-switch button svg,
+.mode-switch button img {
+  opacity: 0.6;                   
+}
+
+.mode-switch button.active {
+  color: #fff;                   
+}
+
+.mode-switch button.active svg,
+.mode-switch button.active img {
+  opacity: 1;
+}
+
+</style>
+</head>
+<body>
+
+<section class="booking-section">
+
+  <a href="tel:+33605998211" id="callCTA" title="Appeler maintenant">
+    <img id="callLogo" src="logo_call.svg" alt="Appel" />
+  </a>
+
+  <div class="booking-container">
+
+    <h1 class="booking-title fade-in">Book Your Chauffeur</h1>
+    <p class="booking-subtitle fade-in fade-in-delay">RESERVE YOUR TRIP ONLINE</p>
+
+    <div id="scrollArrow" style="width:50px; height:10px; margin:20px auto;"></div>
+    <div class="scroll-nudge"></div>
+
+    <div class="booking-form-wrapper">
+
+      <div class="booking-form-frame"></div>
+
+      <form class="booking-form fade-in fade-in-delay-2" id="bookingForm">
+<div class="form-group order-type-label">
+  <label>Find a vehicule to book</label>
+</div>
+
+        <div class="mode-switch">
+          <button type="button" id="nowBtn" class="active">
+            <img src="logo-now.svg" class="switch-logo" alt="">
+            <span>One Way</span>
+          </button>
+          <button type="button" id="planBtn">
+            <img src="logo-plan.svg" class="switch-logo" alt="">
+            <span>Hourly</span>
+          </button>
+        </div>
+
+        <div class="mode-lines">
+          <div class="line full"></div>
+        </div>
+
+        <div class="form-group hidden" id="dateTimeGroup">
+          <label class="required-label">Date & Time</label>
+          <input type="datetime-local" id="dateTimeField" required>
+        </div>
+
+        <div class="form-group">
+         <label class="required-label">Order Type</label>
+          <select required id="tripType">
+            <option value="">Select trip</option>
+            <option>Airport</option>
+            <option>Personal Trip</option>
+            <option>Business Trip</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="required-label">Route</label>
+          <input type="text" id="pickup" placeholder="Pick-up address" required>
+          <input type="text" id="dropoff" placeholder="Drop-off address" required>
+          <div class="checkbox-line">
+            <input type="checkbox" id="extraStop">
+            <label for="extraStop">Add stop / return</label>
+          </div>
+          <input type="text" id="extraAddress" class="hidden" placeholder="Additional stop / return address">
+        </div>
+
+        <div class="form-group">
+          <label class="required-label">Vehicle Type</label>
+          <select id="vehicleType" required>
+            <option value="">Select vehicle</option>
+            <option value="berline">Berline</option>
+            <option value="suv">SUV</option>
+            <option value="van">Van</option>
+          </select>
+        </div>
+
+        <div class="form-group hidden" id="optionsBox">
+          <label>Additional Options</label>
+          <div class="checkbox-line">
+            <input type="checkbox" id="opt1">
+            <label for="opt1">Chauffeur premium</label>
+          </div>
+          <div class="checkbox-line">
+            <input type="checkbox" id="opt2">
+            <label for="opt2">Baby seat</label>
+          </div>
+          <div class="checkbox-line">
+            <input type="checkbox" id="opt3">
+            <label for="opt3">Airport sign welcome</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+           <label class="required-label">Passengers & Luggage</label>
+          <div class="form-row" style="grid-template-columns:1fr 1fr; gap:14px;">
+            <div class="spinner-wrapper">
+              <button type="button" class="decrement" data-target="passengers">-</button>
+              <input type="number" id="passengers" value="1" min="1" readonly>
+              <button type="button" class="increment" data-target="passengers">+</button>
+            </div>
+            <div class="spinner-wrapper">
+              <button type="button" class="decrement" data-target="luggage">-</button>
+              <input type="number" id="luggage" value="1" min="1" readonly>
+              <button type="button" class="increment" data-target="luggage">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="required-label">Additional Notes</label>
+          <textarea id="notes" placeholder="VIP requests, flight number, chauffeur language…"></textarea>
+        </div>
+
+        <div class="request-divider">
+          <div class="line full"></div>
+        </div>
+
+        <button class="booking-button" type="submit" id="requestBtn">
+          <span>Request Chauffeur</span><span>→</span>
+        </button>
+
+      </form>
+
+    </div> 
+
+  </div> 
+
+</section>
+
+<script>
+
+const nowBtn=document.getElementById("nowBtn");
+const planBtn=document.getElementById("planBtn");
+const dateTimeGroup=document.getElementById("dateTimeGroup");
+nowBtn.onclick=()=>{
+  nowBtn.classList.add("active");
+  planBtn.classList.remove("active");
+  dateTimeGroup.classList.add("hidden");
+};
+planBtn.onclick=()=>{
+  planBtn.classList.add("active");
+  nowBtn.classList.remove("active");
+  dateTimeGroup.classList.remove("hidden");
+};
+
+document.getElementById("dateTimeField").min=new Date().toISOString().slice(0,16); 
+
+const vehicleType=document.getElementById("vehicleType");
+const passengers=document.getElementById("passengers");
+const optionsBox=document.getElementById("optionsBox");
+vehicleType.addEventListener("change",()=>{
+  optionsBox.classList.toggle("hidden", vehicleType.value==="");
+  if(vehicleType.value==="berline") passengers.max=3;
+  if(vehicleType.value==="suv") passengers.max=5;
+  if(vehicleType.value==="van") passengers.max=8;
+});
+
+document.getElementById("extraStop").addEventListener("change",e=>{
+  document.getElementById("extraAddress").classList.toggle("hidden", !e.target.checked);
+});
+
+document.querySelectorAll('.increment').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const target = document.getElementById(btn.dataset.target);
+    let max = target.max ? parseInt(target.max) : 100;
+    let val = parseInt(target.value);
+    if(val < max) target.value = val + 1;
+  });
+});
+document.querySelectorAll('.decrement').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const target = document.getElementById(btn.dataset.target);
+    let min = target.min ? parseInt(target.min) : 1;
+    let val = parseInt(target.value);
+    if(val > min) target.value = val - 1;
+  });
+});
+
+const scrollNudge = document.querySelector('.scroll-nudge');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){ entry.target.classList.add('visible'); }
+  });
+},{threshold:0.3});
+observer.observe(scrollNudge);
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  const dateInput = document.getElementById("dateTimeField");
+  
+  if (!dateInput.classList.contains("hidden") && dateInput.value) {
+    const selectedDate = new Date(dateInput.value);
+    const now = new Date();
+
+    if (selectedDate < now) {
+      e.preventDefault();
+      alert("Please select a future date and time.");
+      return false;
+    }
+  }
+});
+</script>
+
+</body>
+</html>
